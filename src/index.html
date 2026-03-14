@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Office Tracker - Dashboard</title>
+    <!-- Google Fonts for Modern Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Onboarding View -->
+    <div id="onboarding-view" class="view blur-overlay glass-panel">
+        <div class="onboarding-container">
+            <h2>Welcome to Office Tracker</h2>
+            <p>Let's set up your profile and office details.</p>
+            <form id="onboarding-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Name</label>
+                        <input type="text" id="setup-name" required placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label>Company</label>
+                        <input type="text" id="setup-company" required placeholder="Acme Corp">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Target Office WiFi (SSID)</label>
+                    <input type="text" id="setup-wifi" required placeholder="Office-WiFi-5G">
+                </div>
+                <div class="form-group">
+                    <label>Office Location Setup</label>
+                    <button type="button" class="btn-outline" id="btn-get-location" style="margin-bottom: 5px;">📍 Set Current Location as Office</button>
+                    <small id="setup-loc-status" style="color: #94a3b8;">Location not set</small>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Target Duration (Hours)</label>
+                        <input type="number" id="setup-hours" required min="1" max="24" value="9">
+                    </div>
+                    <div class="form-group">
+                        <label>Target Duration (Minutes)</label>
+                        <input type="number" id="setup-minutes" required min="0" max="59" value="0">
+                    </div>
+                </div>
+                <button type="submit" class="primary-btn">Complete Setup</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Shell View -->
+    <div id="main-view" class="view hidden">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar glass-panel">
+            <div class="app-logo">
+                <div class="logo-circle"></div>
+                <h3>Office Tracker</h3>
+            </div>
+            
+            <ul class="nav-links">
+                <li class="active" data-target="dashboard">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><rect x="7" y="7" width="3" height="9"></rect><rect x="14" y="7" width="3" height="5"></rect></svg>
+                    Dashboard
+                </li>
+                <li data-target="reports">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path><path d="M22 12A10 10 0 0 0 12 2v10z"></path></svg>
+                    Reports
+                </li>
+                <li data-target="settings">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                    Settings
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="content-area">
+            
+            <!-- Dashboard Page -->
+            <section id="page-dashboard" class="page active">
+                <header>
+                    <h1 id="greeting-header">Good morning, User</h1>
+                    <p id="date-header">Loading date...</p>
+                </header>
+
+                <div class="dashboard-grid">
+                    
+                    <!-- Overall Status Panel -->
+                    <div class="glass-panel main-status-panel">
+                        <h2>Time Remaining</h2>
+                        <div class="progress-ring-container">
+                            <svg class="progress-ring" width="200" height="200">
+                                <circle class="progress-ring__circle-bg" stroke="rgba(255,255,255,0.1)" stroke-width="12" fill="transparent" r="90" cx="100" cy="100"/>
+                                <circle id="main-progress-bar" class="progress-ring__circle" stroke="#5cb85c" stroke-width="12" fill="transparent" r="90" cx="100" cy="100"/>
+                            </svg>
+                            <div class="progress-text">
+                                <h2 id="time-remaining-text">--:--</h2>
+                                <p>hours left</p>
+                            </div>
+                        </div>
+                        <div class="status-details">
+                            <p>Target: <span id="target-duration-val">--</span></p>
+                            <p>Estimated Logout: <strong id="est-logout-val">--:--</strong></p>
+                        </div>
+                    </div>
+
+                    <!-- Granular Tracking Panels -->
+                    <div class="tracking-details">
+                        
+                        <!-- WiFi Panel -->
+                        <div class="glass-panel tracking-card wifi-card">
+                            <div class="card-header">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0"></path><path d="M1.42 9a16 16 0 0 1 21.16 0"></path><path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path><line x1="12" y1="20" x2="12.01" y2="20"></line></svg>
+                                <h3>Office WiFi</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="time-block">
+                                    <span class="label">First Connected</span>
+                                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                                        <h4 id="wifi-first-time">--:--</h4>
+                                        <button class="btn-sm btn-outline" style="padding: 2px 6px; font-size: 10px;" onclick="ovrd('wifi', 'first')">Edit</button>
+                                    </div>
+                                </div>
+                                <div class="time-block">
+                                    <span class="label">Last Seen</span>
+                                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                                        <h4 id="wifi-last-time">--:--</h4>
+                                        <button class="btn-sm btn-outline" style="padding: 2px 6px; font-size: 10px;" onclick="ovrd('wifi', 'last')">Edit</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Location Panel -->
+                        <div class="glass-panel tracking-card location-card">
+                            <div class="card-header">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                                <h3>Location</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="time-block">
+                                    <span class="label">First Arrived</span>
+                                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                                        <h4 id="loc-first-time">--:--</h4>
+                                        <button class="btn-sm btn-outline" style="padding: 2px 6px; font-size: 10px;" onclick="ovrd('location', 'first')">Edit</button>
+                                    </div>
+                                </div>
+                                <div class="time-block">
+                                    <span class="label">Last Updated</span>
+                                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                                        <h4 id="loc-last-time">--:--</h4>
+                                        <button class="btn-sm btn-outline" style="padding: 2px 6px; font-size: 10px;" onclick="ovrd('location', 'last')">Edit</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- Reports Page -->
+            <section id="page-reports" class="page hidden">
+                <header>
+                    <h1>Attendance Reports</h1>
+                </header>
+                <div class="glass-panel reports-container">
+                    <div class="chart-wrapper">
+                        <!-- Chart JS Canvas -->
+                        <canvas id="weekly-chart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Page -->
+            <section id="page-settings" class="page hidden">
+                <header>
+                    <h1>User Settings</h1>
+                </header>
+                <div class="settings-grid">
+                    <div class="glass-panel settings-card">
+                        <h3>Notifications</h3>
+                        <div class="switch-row">
+                            <label>30 Minutes Before</label>
+                            <input type="checkbox" id="set-notif-30">
+                        </div>
+                        <div class="switch-row">
+                            <label>10 Minutes Before</label>
+                            <input type="checkbox" id="set-notif-10">
+                        </div>
+                        <div class="switch-row">
+                            <label>Exact Target Time</label>
+                            <input type="checkbox" id="set-notif-exact">
+                        </div>
+                    </div>
+
+                    <div class="glass-panel settings-card">
+                        <h3>Work Constants</h3>
+                        <div class="form-group">
+                            <label>Target WiFi SSID</label>
+                            <input type="text" id="set-wifi" class="input-dark">
+                        </div>
+                        <div class="form-group mt-10">
+                            <label>Office Location</label>
+                            <button type="button" class="btn-outline" id="btn-update-location" style="margin-bottom: 5px;">📍 Update to Current Location</button>
+                            <small id="set-loc-status" style="color: #94a3b8; display: block;">Lat: --, Lng: --</small>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Duration (Hr)</label>
+                                <input type="number" id="set-hr" class="input-dark" min="1" max="24">
+                            </div>
+                            <div class="form-group">
+                                <label>Duration (Min)</label>
+                                <input type="number" id="set-min" class="input-dark" min="0" max="59">
+                            </div>
+                        </div>
+                        <div class="form-group mt-10">
+                            <label>Attendance Cycle (Start Day)</label>
+                            <input type="number" id="set-cycle" class="input-dark" min="1" max="31">
+                        </div>
+                        <button class="primary-btn mt-10" id="btn-save-settings">Save Settings</button>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Override Time Modal -->
+    <div id="override-modal" class="view blur-overlay glass-panel hidden" style="z-index: 9999; justify-content: center; align-items: center;">
+        <div class="onboarding-container" style="max-width: 400px; text-align: center;">
+            <h3 id="modal-title">Edit Time</h3>
+            <p>Enter the new time in 24-hour format.</p>
+            <div class="form-group" style="margin-top: 15px;">
+                <input type="time" id="modal-time-input" class="input-dark" style="font-size: 1.5rem; text-align: center;" required>
+            </div>
+            <div style="display: flex; gap: 10px; justify-content: center; margin-top: 20px;">
+                <button type="button" class="btn-outline" onclick="closeOverrideModal()">Cancel</button>
+                <button type="button" class="primary-btn" onclick="submitOverrideModal()">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ChartJS for reports -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- App Logic -->
+    <script src="app.js"></script>
+</body>
+</html>

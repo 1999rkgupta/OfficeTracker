@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+node_modules
+*.egg-info/
+__pycache__/
+.venv/
+venv/
+release/
+dist/
+release-builds/
+
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build outputs
+dist/
+build/
+*.o
+*.class
+
+# Environment
+.env
+.env.local
+
+# Logs
+*.log
+logs/
+
+# OS temp files
+*~
+*.tmp
+.exe
+.zip
